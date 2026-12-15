@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+/* Design tokens — modern minimal SaaS (shared language with the OGPDPA prototype):
+   soft warm canvas, white bento cards, pill controls. Colours follow the OGWAMA swirl:
+   sun yellow (primary — fills, with dark text), leaf green (headline cards, success), ember red (alerts, pins). */
+:root {
+  --canvas: #f6f3ee;
+  --surface: #ffffff;
+  --surface-2: #f8f5f0;
+  --surface-3: #efebe4;
+  --line: #ede8e0;
+  --line-strong: #ddd6ca;
+  --ink: #17110d;
+  --ink-2: #62584f;
+  --ink-3: #a1968b;
+  --brand: #f5b800;
+  --brand-strong: #e0a400;
+  --brand-soft: #fdf1c6;
+  --brand-tint: #fffaea;
+  --brand-ink: #7d5800; /* yellow is a fill colour; text/icons use this */
+  --on-brand: #1f1704; /* text on yellow */
+  --leaf: #159a3a;
+  --leaf-strong: #0d7a2c;
+  --sun: #d42f1f;
+  --sun-soft: #fbe3df;
+  --gold: #f2b705;
+  --gold-ink: #8a5f00;
+  --gold-soft: #fef3cd;
+  --good: #159a3a;
+  --good-soft: #e2f5e6;
+  --warn: #b7791f;
+  --warn-soft: #fbf0dc;
+  --crit: #d0452f;
+  --crit-soft: #fbe7e3;
+  --info: #3b6fd8;
+  --info-soft: #e8effc;
+  --side-from: #241a0a;
+  --side-to: #0b0906;
+  --tip: #1a120d;
+  --map-sea: #f8f5ef;
+  --map-land: #efe9df;
+  --radius-card: 20px;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-paper: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-tint: var(--brand-tint);
+  --color-brand-ink: var(--brand-ink);
+  --color-on-brand: var(--on-brand);
+  --color-leaf: var(--leaf);
+  --color-leaf-strong: var(--leaf-strong);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-crit: var(--crit);
+  --color-crit-soft: var(--crit-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-tip: var(--tip);
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+}
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.side-gradient {
+  background:
+    radial-gradient(110% 55% at 100% 0%, rgba(242, 183, 5, 0.22) 0%, transparent 55%),
+    radial-gradient(90% 45% at 0% 100%, rgba(212, 47, 31, 0.2) 0%, transparent 60%),
+    radial-gradient(70% 35% at 0% 55%, rgba(21, 154, 58, 0.16) 0%, transparent 70%),
+    linear-gradient(180deg, var(--side-from) 0%, #17110a 45%, var(--side-to) 100%);
+}
+.brand-gradient {
+  background: linear-gradient(135deg, #1fae4c 0%, #159a3a 45%, #0b6e28 100%);
+}
+.nav-active {
+  background: linear-gradient(90deg, #ffcb2e 0%, #f5b800 100%);
+  color: var(--on-brand);
+  box-shadow: 0 6px 16px -6px rgba(245, 184, 0, 0.7);
+}
+.logo-stripe {
+  background: linear-gradient(90deg, #09c908 0 33%, #fcd60d 33% 66%, #f96607 66% 100%);
+}
+
+/* Map */
+.ward-shape {
+  transition: fill 0.35s ease, opacity 0.35s ease;
+}
+@keyframes ping-soft {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.map-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping-soft 2.4s ease-out infinite;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.4s ease both;
+}
+@keyframes flash-in {
+  0% { background: var(--gold-soft); }
+  100% { background: transparent; }
+}
+.flash-in {
+  animation: flash-in 2.2s ease-out both;
+}
+@keyframes live-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: live-dot 1.2s ease-in-out infinite;
+}
+
+.recharts-surface:focus,
+.recharts-wrapper:focus,
+.recharts-sector:focus,
+.recharts-rectangle:focus {
+  outline: none;
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 12mm; }
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .print-area { box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  .avoid-break { break-inside: avoid; }
+  main { padding: 0 !important; }
+  .print-shell { padding-left: 0 !important; }
+}
